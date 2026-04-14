@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dạy con làm giàu By Ngô cương</title>
+<style>
+/* ============================================
+   1. DESIGN SYSTEM & CSS VARIABLES
+   ============================================ */
+:root {
+  --navy-900:#0a0e1a; --navy-800:#0f1629; --navy-700:#161d35; --navy-600:#1e2744;
+  --navy-500:#2a3556; --teal:#14b8a6; --teal-light:#2dd4bf; --teal-dark:#0d9488;
+  --gold:#f59e0b; --gold-light:#fbbf24; --gold-dark:#d97706;
+  --text-primary:#e2e8f0; --text-secondary:#94a3b8; --text-muted:#64748b;
+  --surface:rgba(22,29,53,0.8); --surface-hover:rgba(30,39,68,0.9);
+  --border:rgba(148,163,184,0.1); --border-hover:rgba(20,184,166,0.3);
+  --radius:16px; --radius-sm:10px; --radius-xs:6px;
+  --shadow:0 4px 24px rgba(0,0,0,0.3); --shadow-lg:0 8px 40px rgba(0,0,0,0.4);
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--navy-900);color:var(--text-primary);line-height:1.7;min-height:100vh;overflow-x:hidden}
+
+/* ============================================
+   2. LAYOUT & COMPONENTS
+   ============================================ */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{background:rgba(10,14,26,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:999;padding:0.8rem 0}
+.nav-bar{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo-icon{width:36px;height:36px;border-radius:10px;object-fit:contain;background-color:white;padding:2px;}
+.nav-links{display:flex;gap:6px}
+.nav-links button{background:none;border:none;color:var(--text-secondary);padding:8px 14px;border-radius:var(--radius-xs);cursor:pointer;font-size:.875rem;font-weight:500;transition:var(--transition);font-family:var(--font)}
+.nav-links button:hover,.nav-links button.active{color:var(--teal);background:rgba(20,184,166,.08)}
+
+/* Search */
+.search-wrap{position:relative;margin:1.5rem 0}
+.search-wrap input{width:100%;padding:14px 20px 14px 48px;background:var(--navy-700);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-primary);font-size:1rem;outline:none;transition:var(--transition);font-family:var(--font)}
+.search-wrap input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+.search-wrap input::placeholder{color:var(--text-muted)}
+.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+
+/* Filter Tabs */
+.filter-tabs{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.filter-tabs button{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:.8rem;transition:var(--transition);font-family:var(--font)}
+.filter-tabs button.active,.filter-tabs button:hover{background:var(--teal);color:var(--navy-900);border-color:var(--teal);font-weight:600}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:2rem 0}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center}
+.stat-val{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+
+/* Card Grid */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--border-hover);box-shadow:var(--shadow)}
+.card-num{font-size:.7rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.card h3{font-size:1.1rem;margin-bottom:6px;color:var(--text-primary);line-height:1.4}
+.card p{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.card-tag{font-size:.7rem;color:var(--teal);font-weight:600}
+.card-done{position:absolute;top:12px;right:12px;background:var(--teal);color:var(--navy-900);font-size:.65rem;padding:3px 10px;border-radius:20px;font-weight:700}
+
+/* Views */
+.view{display:none;animation:fadeUp .4s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Detail Page */
+.detail-header{margin-bottom:2rem}
+.detail-header h1{font-size:1.8rem;margin-bottom:.5rem;line-height:1.3}
+.detail-nav{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.detail-nav button{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:.78rem;transition:var(--transition);font-family:var(--font)}
+.detail-nav button.active{background:var(--teal);color:var(--navy-900);border-color:var(--teal);font-weight:600}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);background:none;border:none;cursor:pointer;font-size:.9rem;margin-bottom:1rem;padding:8px 0;transition:var(--transition);font-family:var(--font)}
+.back-btn:hover{color:var(--teal)}
+.prev-next{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem}
+.prev-next button{flex:1;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;font-size:.85rem;transition:var(--transition);font-family:var(--font)}
+.prev-next button:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.prev-next button:disabled{opacity:.3;cursor:default}
+
+/* Content Blocks */
+.block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem}
+.block h2{font-size:1.15rem;color:var(--teal);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.block h2 .icon{font-size:1.2rem}
+.block p,.block li{font-size:.95rem;line-height:1.8;color:var(--text-secondary)}
+.block ul,.block ol{padding-left:1.2rem}
+.block li{margin-bottom:.5rem}
+.block li strong{color:var(--text-primary)}
+
+/* Flashcard */
+.fc-wrap{perspective:1000px;max-width:480px;height:260px;margin:1.5rem auto;cursor:pointer}
+.fc-card{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;border-radius:var(--radius)}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;border-radius:var(--radius);text-align:center;font-size:1.1rem;font-weight:600;line-height:1.5}
+.fc-front{background:var(--navy-700);border:2px solid var(--teal);color:var(--text-primary)}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:var(--navy-900)}
+.fc-controls{display:flex;justify-content:center;align-items:center;gap:1.5rem;margin-top:1rem}
+.fc-controls button{padding:8px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;font-size:.85rem;transition:var(--transition);font-family:var(--font)}
+.fc-controls button:hover{border-color:var(--teal);color:var(--teal)}
+.fc-idx{color:var(--text-muted);font-size:.85rem}
+
+/* Quiz */
+.quiz-box{max-width:600px;margin:0 auto}
+.quiz-box h3{margin-bottom:1.25rem;font-size:1.05rem;line-height:1.5}
+.quiz-opt{display:block;width:100%;padding:12px 16px;margin:8px 0;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--navy-700);color:var(--text-primary);text-align:left;cursor:pointer;font-size:.9rem;transition:var(--transition);font-family:var(--font)}
+.quiz-opt:hover:not(:disabled){border-color:var(--teal);background:rgba(20,184,166,.06)}
+.quiz-opt.correct{background:rgba(20,184,166,.15);border-color:var(--teal);color:var(--teal-light)}
+.quiz-opt.wrong{background:rgba(239,68,68,.12);border-color:#ef4444;color:#fca5a5}
+.quiz-fb{margin-top:1rem;font-weight:600;font-size:.9rem}
+.quiz-prog{font-size:.78rem;color:var(--text-muted);margin-bottom:.75rem}
+
+/* Buttons */
+.btn{padding:10px 22px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-weight:600;font-size:.9rem;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;font-family:var(--font)}
+.btn-teal{background:var(--teal);color:var(--navy-900)}
+.btn-teal:hover{background:var(--teal-light)}
+.btn-gold{background:var(--gold);color:var(--navy-900)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-secondary)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+
+/* Textarea */
+.note-area{width:100%;min-height:120px;padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--navy-700);color:var(--text-primary);font-size:.9rem;resize:vertical;outline:none;transition:var(--transition);font-family:var(--font);line-height:1.6}
+.note-area:focus{border-color:var(--teal)}
+
+/* Footer */
+footer{margin-top:4rem;padding:2rem 0;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:.78rem}
+
+/* Hero */
+.hero{text-align:center;padding:3.5rem 0 2rem}
+.hero h1{font-size:2.4rem;line-height:1.2;margin-bottom:.75rem;background:linear-gradient(135deg,var(--text-primary),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin:0 auto 1.5rem}
+
+/* Progress Bar */
+.progress-bar{width:100%;height:6px;background:var(--navy-700);border-radius:3px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px;transition:width .5s ease}
+
+/* Section label */
+.section-label{font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:1rem}
+
+/* Detail tab content */
+.dtab{display:none}.dtab.active{display:block;animation:fadeUp .3s ease}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:1.6rem}
+  .card-grid{grid-template-columns:1fr}
+  .nav-links{gap:2px}
+  .nav-links button{padding:6px 8px;font-size:.78rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .detail-header h1{font-size:1.4rem}
+  .block{padding:1.2rem}
+  .fc-wrap{height:220px}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .prev-next{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     3. HEADER
+     ============================================ -->
+<header>
+<div class="container">
+<div class="nav-bar">
+  <a href="#" class="logo" onclick="nav('home');return false">
+    <img src="icon.png" class="logo-icon" alt="Logo">
+    Dạy con làm giàu
+  </a>
+  <div class="nav-links">
+    <button onclick="nav('home')" id="nb-home" class="active">Trang chủ</button>
+    <button onclick="nav('list')" id="nb-list">Bài học</button>
+  </div>
+</div>
+</div>
+</header>
+
+<!-- ============================================
+     4. VIEWS
+     ============================================ -->
+<main class="container">
+
+<!-- HOME VIEW -->
+<div id="v-home" class="view active">
+  <div class="hero">
+    <h1>Chuyển Hóa Tư Duy Tài Chính<br>Qua Hành Động Thực Tế</h1>
+    <p>Hệ thống hóa toàn bộ 13 tập "Dạy Con Làm Giàu" thành thư viện học tập cá nhân. Học sâu, phản tư, và hành động.</p>
+    <button class="btn btn-teal" onclick="nav('list')">Bắt đầu hành trình →</button>
+  </div>
+  <div class="stats-grid" id="home-stats"></div>
+  <div class="section-label">Tiếp tục hành trình</div>
+  <div class="card-grid" id="home-grid"></div>
+</div>
+
+<!-- LIST VIEW -->
+<div id="v-list" class="view">
+  <div style="padding-top:1.5rem">
+    <h2 style="font-size:1.4rem;margin-bottom:.25rem">Thư Viện Bài Học</h2>
+    <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">13 tập — Hệ thống kiến thức tài chính từ Robert Kiyosaki</p>
+  </div>
+  <div class="search-wrap">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Tìm kiếm theo tên tập, từ khóa..." id="search-input" oninput="renderList()">
+  </div>
+  <div class="filter-tabs" id="filter-tabs">
+    <button class="active" onclick="setFilter('all',this)">Tất cả</button>
+    <button onclick="setFilter('todo',this)">Chưa học</button>
+    <button onclick="setFilter('done',this)">Hoàn thành</button>
+  </div>
+  <div class="card-grid" id="list-grid"></div>
+</div>
+
+<!-- DETAIL VIEW -->
+<div id="v-detail" class="view">
+  <button class="back-btn" onclick="nav('list')">← Quay lại danh sách</button>
+  <div class="detail-header" id="detail-header"></div>
+  <div class="detail-nav" id="detail-tabs"></div>
+  <div id="detail-content"></div>
+  <div class="prev-next" id="detail-pn"></div>
+</div>
+
+</main>
+
+<footer>
+<div class="container">
+  <p style="color:var(--teal);font-weight:700;margin-bottom:4px">Dạy con làm giàu By Ngô cương</p>
+  <p>Thư viện học tập cá nhân — Liên hệ: 0909877386</p>
+</div>
+</footer>
+
+<!-- ============================================
+     5. DATA OBJECT — 13 TẬP
+     ============================================ -->
+<script>
+const BOOKS = [
+  {
+    id:1,
+    title:"Cha Giàu Cha Nghèo",
+    shortSummary:"Nền tảng tư duy tài chính: phân biệt tài sản và tiêu sản, hiểu dòng tiền, và thoát khỏi vòng xoáy Rat Race.",
+    coreMessage:"Người giàu không làm việc vì tiền — họ bắt tiền làm việc cho mình. Sự khác biệt không nằm ở thu nhập, mà ở tư duy về tài sản, dòng tiền, và kiến thức tài chính.",
+    actionSteps:[
+      "Mỗi tháng, liệt kê toàn bộ khoản thu và chi — phân loại rõ đâu là 'tài sản' (sinh tiền) và đâu là 'tiêu sản' (lấy tiền đi).",
+      "Áp dụng nguyên tắc 'Trả cho mình trước': trích ít nhất 10% thu nhập vào quỹ đầu tư trước khi trả bất kỳ hóa đơn nào.",
+      "Mỗi tuần dành 2 giờ tự học về tài chính: đọc sách, nghe podcast, hoặc phân tích một kênh đầu tư cụ thể.",
+      "Viết ra 3 'tài sản' bạn muốn sở hữu trong 12 tháng tới và lập kế hoạch cụ thể cho từng cái."
+    ],
+    commonMistakes:[
+      "Nghĩ rằng nhà đang ở là tài sản — thực tế nó là tiêu sản nếu không sinh dòng tiền dương.",
+      "Tập trung tăng lương thay vì xây dựng tài sản sinh thu nhập thụ động.",
+      "Chi tiêu tăng theo thu nhập (lạm phát lối sống) khiến không bao giờ thoát được Rat Race.",
+      "Nhầm lẫn giữa 'giàu' (thu nhập cao) và 'tự do tài chính' (thu nhập thụ động > chi phí).",
+      "Sợ rủi ro đến mức không dám bắt đầu đầu tư bất kỳ kênh nào."
+    ],
+    reflectionQuestions:[
+      "Tháng này, bao nhiêu phần trăm thu nhập của tôi đi vào tài sản thật sự?",
+      "Tôi có đang mắc kẹt trong vòng 'kiếm tiền → trả nợ → kiếm tiền' không?",
+      "Nếu mất thu nhập chính ngay bây giờ, tôi sống được bao lâu bằng thu nhập thụ động?",
+      "Ai là 'Cha Giàu' trong cuộc đời tôi — người tôi có thể học hỏi tư duy tài chính?"
+    ],
+    flashcards:[
+      {q:"Tài sản là gì?",a:"Thứ đưa tiền vào túi bạn — bất động sản cho thuê, cổ phiếu cổ tức, doanh nghiệp..."},
+      {q:"Tiêu sản là gì?",a:"Thứ lấy tiền ra khỏi túi bạn — nợ tiêu dùng, xe trả góp, đồ xa xỉ không sinh lời."},
+      {q:"Rat Race là gì?",a:"Vòng lặp: đi làm → nhận lương → trả hóa đơn → đi làm — không bao giờ thoát ra."},
+      {q:"Tự do tài chính nghĩa là gì?",a:"Thu nhập thụ động từ tài sản lớn hơn tổng chi phí sinh hoạt hàng tháng."},
+      {q:"Trả cho mình trước nghĩa là gì?",a:"Ưu tiên trích tiền vào quỹ đầu tư/tiết kiệm trước khi trả bất kỳ chi phí nào khác."}
+    ],
+    quiz:[
+      {q:"Theo Kiyosaki, ngôi nhà bạn đang ở thuộc loại nào?",o:["Tài sản","Tiêu sản","Tùy trường hợp","Không xác định"],a:1},
+      {q:"Người giàu tập trung xây dựng cột nào trong bảng cân đối?",o:["Cột thu nhập","Cột chi phí","Cột tài sản","Cột tiêu sản"],a:2},
+      {q:"Tự do tài chính đạt được khi nào?",o:["Có 1 tỷ đồng","Thu nhập thụ động > chi phí","Nghỉ hưu ở tuổi 60","Không còn nợ"],a:1}
+    ],
+    tags:["tài sản","tiêu sản","dòng tiền","rat race","tư duy"]
+  },
+  {
+    id:2,
+    title:"Kim Tứ Đồ Cashflow",
+    shortSummary:"Bốn cách kiếm tiền: Người làm công (E), Tự làm chủ (S), Chủ doanh nghiệp (B), Nhà đầu tư (I). Sự tự do nằm ở phía B và I.",
+    coreMessage:"Vị trí bạn đứng trong Kim Tứ Đồ quyết định mức thuế, mức rủi ro, và mức tự do. Chuyển từ bên trái (E-S) sang bên phải (B-I) là hành trình thay đổi tư duy, không chỉ thay đổi nghề.",
+    actionSteps:[
+      "Xác định bạn đang ở góc nào của Kim Tứ Đồ (E, S, B, hay I) và viết ra lý do.",
+      "Nếu đang ở E hoặc S, hãy tìm 1 dự án nhỏ thực hành tư duy B: xây hệ thống, thuê người, tạo quy trình.",
+      "Dành ít nhất 1 giờ/tuần nghiên cứu một kênh đầu tư (I) mà bạn quan tâm nhất.",
+      "Viết kế hoạch 3 năm để dịch chuyển ít nhất 1 bước sang phải trong Kim Tứ Đồ."
+    ],
+    commonMistakes:[
+      "Nghĩ rằng S (tự làm chủ) là đã tự do — thực tế bạn chỉ tự thuê mình, vẫn đổi thời gian lấy tiền.",
+      "Nhảy sang B mà không có kiến thức hệ thống, dẫn đến kiệt sức.",
+      "Đầu tư (I) mà không có kiến thức — biến đầu tư thành đánh bạc.",
+      "Coi thường vị trí E — thực tế E là nơi tốt để học kỹ năng trước khi chuyển đổi.",
+      "Muốn chuyển đổi ngay lập tức thay vì xây nền tảng từ từ."
+    ],
+    reflectionQuestions:[
+      "Tôi đang kiếm tiền chủ yếu bằng thời gian hay bằng hệ thống?",
+      "Nếu tôi nghỉ 6 tháng, thu nhập có tiếp tục không?",
+      "Tôi đang có kỹ năng nào phù hợp để dịch chuyển sang B hoặc I?"
+    ],
+    flashcards:[
+      {q:"E trong Kim Tứ Đồ là gì?",a:"Employee — Người làm công ăn lương, đổi thời gian lấy sự an toàn."},
+      {q:"S trong Kim Tứ Đồ là gì?",a:"Self-employed — Tự làm chủ, giỏi chuyên môn nhưng vẫn đổi thời gian lấy tiền."},
+      {q:"B trong Kim Tứ Đồ là gì?",a:"Business owner — Chủ doanh nghiệp, xây hệ thống vận hành mà không cần bạn có mặt."},
+      {q:"I trong Kim Tứ Đồ là gì?",a:"Investor — Nhà đầu tư, bắt tiền làm việc cho mình."},
+      {q:"Sự khác biệt cốt lõi giữa S và B?",a:"S sở hữu một công việc, B sở hữu một hệ thống. S nghỉ thì dừng, B nghỉ vẫn chạy."}
+    ],
+    quiz:[
+      {q:"Góc nào trong Kim Tứ Đồ mang lại tự do tài chính cao nhất?",o:["E","S","B và I","Tất cả như nhau"],a:2},
+      {q:"Sự khác biệt chính giữa S và B?",o:["Thu nhập","Hệ thống vận hành","Ngành nghề","Số vốn"],a:1},
+      {q:"Người ở góc E chịu thuế thế nào?",o:["Thấp nhất","Cao nhất","Trung bình","Không phải nộp thuế"],a:1}
+    ],
+    tags:["kim tứ đồ","cashflow","E-S-B-I","hệ thống","tự do"]
+  },
+  {
+    id:3,
+    title:"Hướng Dẫn Đầu Tư",
+    shortSummary:"Đầu tư không phải đánh bạc — đó là kỹ năng có thể học. Hiểu 10 quy tắc kiểm soát mà nhà đầu tư thông minh nắm giữ.",
+    coreMessage:"Đầu tư là kế hoạch, không phải sản phẩm. Rủi ro đến từ người đầu tư thiếu kiến thức, không phải từ bản thân khoản đầu tư. Người giàu đầu tư khác vì họ kiểm soát được nhiều yếu tố hơn.",
+    actionSteps:[
+      "Trước khi bỏ tiền vào bất kỳ kênh nào, hãy viết ra kế hoạch đầu tư cá nhân: mục tiêu, thời hạn, mức rủi ro chấp nhận được.",
+      "Học đọc 3 báo cáo tài chính cơ bản: bảng cân đối, báo cáo thu nhập, báo cáo dòng tiền.",
+      "Bắt đầu với khoản nhỏ để thực hành — đừng chờ có nhiều tiền mới đầu tư.",
+      "Tìm một mentor hoặc cộng đồng đầu tư để học từ người có kinh nghiệm thực tế."
+    ],
+    commonMistakes:[
+      "Đầu tư theo đám đông hoặc tin đồn thay vì phân tích bằng số liệu.",
+      "Không phân biệt được đầu tư và đầu cơ.",
+      "Bỏ tất cả trứng vào một giỏ — thiếu đa dạng hóa.",
+      "Sợ thua lỗ đến mức không bao giờ bắt đầu.",
+      "Nghĩ rằng đầu tư chỉ dành cho người có nhiều tiền."
+    ],
+    reflectionQuestions:[
+      "Tôi có kế hoạch đầu tư rõ ràng hay đang 'chạy theo' thị trường?",
+      "Tôi đang kiểm soát được bao nhiêu trong 10 yếu tố kiểm soát của nhà đầu tư?",
+      "Tôi học hỏi về đầu tư từ ai — và người đó có kết quả thực tế không?"
+    ],
+    flashcards:[
+      {q:"Đầu tư là gì theo Kiyosaki?",a:"Đầu tư là kế hoạch, không phải sản phẩm. Kế hoạch tốt giảm rủi ro."},
+      {q:"Rủi ro đầu tư đến từ đâu?",a:"Từ người đầu tư thiếu kiến thức, không phải từ bản thân khoản đầu tư."},
+      {q:"3 báo cáo tài chính cơ bản?",a:"Bảng cân đối kế toán, Báo cáo thu nhập, Báo cáo dòng tiền."},
+      {q:"Nhà đầu tư trong (inside investor) là gì?",a:"Người kiểm soát được doanh nghiệp hoặc tài sản mình đầu tư vào."}
+    ],
+    quiz:[
+      {q:"Theo Kiyosaki, đầu tư là gì?",o:["Mua cổ phiếu","Một kế hoạch","Đánh bạc có tính toán","Tiết kiệm dài hạn"],a:1},
+      {q:"Rủi ro đầu tư chủ yếu đến từ?",o:["Thị trường biến động","Nhà đầu tư thiếu kiến thức","Lạm phát","Chính sách nhà nước"],a:1},
+      {q:"Bước đầu tiên của đầu tư thông minh?",o:["Chọn cổ phiếu tốt","Lập kế hoạch đầu tư","Gửi tiết kiệm","Vay vốn ngân hàng"],a:1}
+    ],
+    tags:["đầu tư","rủi ro","kiểm soát","kế hoạch","báo cáo tài chính"]
+  },
+  {
+    id:4,
+    title:"Con Giàu Con Thông Minh",
+    shortSummary:"Giáo dục tài chính bắt đầu từ gia đình. Giúp trẻ hiểu tiền bạc, tài sản, và tư duy kinh doanh ngay từ sớm.",
+    coreMessage:"Hệ thống giáo dục truyền thống dạy trẻ làm việc vì tiền, không dạy trẻ bắt tiền làm việc. Cha mẹ cần trở thành người thầy tài chính đầu tiên và quan trọng nhất của con.",
+    actionSteps:[
+      "Thay vì cho con tiền tiêu vặt, hãy tạo cơ hội cho con 'kiếm tiền' qua các dự án nhỏ phù hợp với tuổi.",
+      "Dạy con phân biệt tài sản và tiêu sản bằng ví dụ đơn giản trong cuộc sống hàng ngày.",
+      "Chơi các trò chơi liên quan đến tiền bạc với con: Monopoly, Cashflow game.",
+      "Để con chứng kiến cách bạn ra quyết định tài chính và giải thích tư duy đằng sau."
+    ],
+    commonMistakes:[
+      "Nói 'con còn nhỏ, chưa cần biết về tiền' — trẻ hình thành thói quen tài chính rất sớm.",
+      "Cho con mọi thứ con muốn — tước đi cơ hội học cách kiếm và quản lý tiền.",
+      "Chỉ dạy con 'học giỏi để có việc tốt' mà không dạy tư duy tạo giá trị.",
+      "Truyền nỗi sợ tiền bạc và rủi ro cho con thay vì dạy cách quản lý chúng.",
+      "Ép con theo đúng một con đường nghề nghiệp thay vì để con khám phá thiên hướng."
+    ],
+    reflectionQuestions:[
+      "Tôi đang dạy con điều gì về tiền — trực tiếp hoặc gián tiếp qua hành vi của tôi?",
+      "Con tôi hiểu tài sản và tiêu sản chưa?",
+      "Tôi có đang vô tình truyền nỗi sợ tài chính cho con không?"
+    ],
+    flashcards:[
+      {q:"Tại sao nên dạy con về tiền sớm?",a:"Vì thói quen và niềm tin về tiền được hình thành từ rất nhỏ, khó thay đổi khi lớn."},
+      {q:"Sai lầm lớn nhất trong giáo dục tài chính gia đình?",a:"Không nói về tiền hoặc truyền nỗi sợ về tiền bạc và rủi ro cho con."},
+      {q:"Cách đơn giản nhất để dạy con về tài sản?",a:"Cho con cơ hội kiếm tiền và hướng dẫn con dùng tiền mua thứ sinh lời."}
+    ],
+    quiz:[
+      {q:"Khi nào nên bắt đầu dạy con về tiền?",o:["Khi đi làm","Khi vào đại học","Ngay từ nhỏ","Khi con tự hỏi"],a:2},
+      {q:"Giáo dục tài chính tốt nhất cho trẻ là?",o:["Cho tiền tiêu vặt","Tạo cơ hội kiếm và quản lý tiền","Dạy lý thuyết kinh tế","Mở sổ tiết kiệm"],a:1}
+    ],
+    tags:["giáo dục","con cái","gia đình","tư duy sớm","trẻ em"]
+  },
+  {
+    id:5,
+    title:"Nghỉ Hưu Trẻ Nghỉ Hưu Giàu",
+    shortSummary:"Nghỉ hưu không phải là đến tuổi và dừng lại. Nghỉ hưu là khi tài sản của bạn nuôi sống bạn vô thời hạn.",
+    coreMessage:"Sức mạnh của đòn bẩy — đòn bẩy tài chính, đòn bẩy trí tuệ, đòn bẩy thời gian — là chìa khóa để đạt tự do sớm hơn. Người nghỉ hưu sớm không lười, họ xây hệ thống thông minh hơn.",
+    actionSteps:[
+      "Tính toán con số tự do tài chính cá nhân: Thu nhập thụ động cần thiết mỗi tháng = Tổng chi phí sinh hoạt + 20% dự phòng.",
+      "Xác định 1-2 loại đòn bẩy bạn có thể sử dụng ngay: OPT (thời gian người khác), OPM (tiền người khác), công nghệ.",
+      "Lập kế hoạch 5-10 năm với các mốc cụ thể cho từng năm.",
+      "Mỗi quý đánh giá lại: tài sản sinh thu nhập thụ động tăng hay giảm?"
+    ],
+    commonMistakes:[
+      "Nghĩ rằng phải già mới được nghỉ hưu — nghỉ hưu là trạng thái tài chính, không phải tuổi tác.",
+      "Sợ sử dụng đòn bẩy vì nhầm nó với liều lĩnh.",
+      "Không có kế hoạch cụ thể — chỉ 'hy vọng' sẽ giàu.",
+      "Chỉ dựa vào một nguồn thu nhập thụ động duy nhất.",
+      "Đánh đổi sức khỏe lấy tiền ở giai đoạn xây dựng."
+    ],
+    reflectionQuestions:[
+      "Nếu tiếp tục con đường hiện tại, tôi sẽ nghỉ hưu ở tuổi nào và với mức sống nào?",
+      "Tôi có đang sử dụng đòn bẩy nào không, hay đang chỉ dựa vào sức lao động cá nhân?",
+      "Con số tự do tài chính của tôi là bao nhiêu?"
+    ],
+    flashcards:[
+      {q:"Nghỉ hưu thực sự là gì?",a:"Khi thu nhập thụ động từ tài sản đủ hoặc vượt chi phí sống — không phụ thuộc tuổi tác."},
+      {q:"3 loại đòn bẩy chính?",a:"Đòn bẩy tài chính (OPM), đòn bẩy thời gian (OPT), đòn bẩy công nghệ/hệ thống."},
+      {q:"OPM là gì?",a:"Other People's Money — Sử dụng vốn người khác một cách có kiểm soát để tạo tài sản."},
+      {q:"OPT là gì?",a:"Other People's Time — Thuê, ủy quyền để nhân rộng hiệu quả thời gian."}
+    ],
+    quiz:[
+      {q:"Nghỉ hưu sớm đạt được nhờ?",o:["Tiết kiệm nhiều","Đòn bẩy thông minh","May mắn","Lương cao"],a:1},
+      {q:"OPM nghĩa là gì?",o:["Our Personal Money","Other People's Money","Optimal Portfolio Mix","Online Payment Method"],a:1}
+    ],
+    tags:["nghỉ hưu","đòn bẩy","OPM","OPT","tự do tài chính"]
+  },
+  {
+    id:6,
+    title:"Lời Tiên Tri",
+    shortSummary:"Cảnh báo về các cuộc khủng hoảng tài chính và cách chuẩn bị để biến khủng hoảng thành cơ hội.",
+    coreMessage:"Khủng hoảng tài chính không phải ngoại lệ — nó là quy luật có chu kỳ. Người có kiến thức tài chính chuẩn bị trước và mua rẻ khi người khác hoảng sợ.",
+    actionSteps:[
+      "Xây dựng quỹ dự phòng tối thiểu 6-12 tháng chi phí sinh hoạt.",
+      "Đa dạng hóa tài sản: không bỏ hết vào một loại (bất động sản, chứng khoán, vàng, tiền mặt).",
+      "Theo dõi chu kỳ kinh tế cơ bản để nhận biết các dấu hiệu thị trường nóng và lạnh.",
+      "Khi khủng hoảng xảy ra, đó là lúc tìm kiếm cơ hội mua tài sản giá rẻ."
+    ],
+    commonMistakes:[
+      "Hoảng sợ bán tháo tài sản khi thị trường giảm.",
+      "Tin rằng 'lần này khác' và bong bóng sẽ không vỡ.",
+      "Không có quỹ dự phòng nên buộc phải bán tài sản lúc giá thấp.",
+      "Chỉ dựa vào lương hưu hoặc bảo hiểm xã hội mà không tự xây nguồn thu.",
+      "Phớt lờ các tín hiệu cảnh báo của thị trường."
+    ],
+    reflectionQuestions:[
+      "Nếu kinh tế suy thoái 2 năm liên tục, tôi có đủ nguồn lực để trụ và tận dụng cơ hội không?",
+      "Tài sản của tôi có đa dạng hay tập trung quá nhiều vào một loại?",
+      "Tôi có quỹ dự phòng chưa?"
+    ],
+    flashcards:[
+      {q:"Tại sao khủng hoảng là cơ hội?",a:"Vì giá tài sản giảm mạnh — người có tiền mặt và kiến thức có thể mua được giá rẻ."},
+      {q:"Quỹ dự phòng nên có bao nhiêu?",a:"Tối thiểu 6-12 tháng chi phí sinh hoạt."},
+      {q:"Sai lầm lớn nhất khi khủng hoảng?",a:"Hoảng sợ bán tháo tài sản ở mức giá đáy."}
+    ],
+    quiz:[
+      {q:"Khi khủng hoảng kinh tế, người giàu thường làm gì?",o:["Bán hết tài sản","Gửi tiết kiệm","Mua tài sản giá rẻ","Không làm gì"],a:2},
+      {q:"Quỹ dự phòng cần tối thiểu bao nhiêu?",o:["1 tháng chi phí","3 tháng chi phí","6-12 tháng chi phí","2 năm chi phí"],a:2}
+    ],
+    tags:["khủng hoảng","chu kỳ","dự phòng","cơ hội","đa dạng hóa"]
+  },
+  {
+    id:7,
+    title:"Câu Chuyện Thành Công",
+    shortSummary:"Những bài học thực tế từ người thật, việc thật — minh chứng cho các nguyên lý tài chính đã thay đổi cuộc đời họ.",
+    coreMessage:"Lý thuyết chỉ có sức mạnh khi được chứng minh qua hành động thực tế. Những câu chuyện thành công cho thấy: bất kỳ ai cũng có thể bắt đầu, quan trọng là bắt đầu đúng tư duy.",
+    actionSteps:[
+      "Tìm 1-2 câu chuyện thực tế (sách, podcast, cộng đồng) về người đã đạt tự do tài chính và phân tích họ đã làm gì.",
+      "Viết ra câu chuyện tài chính cá nhân của bạn: xuất phát điểm, hiện tại, và mục tiêu.",
+      "Tham gia một cộng đồng đầu tư hoặc tài chính để học từ kinh nghiệm thực tế của người khác.",
+      "Mỗi tháng chia sẻ một bài học tài chính bạn đã thực hành với ít nhất 1 người."
+    ],
+    commonMistakes:[
+      "So sánh kết quả của mình với người khác thay vì tập trung vào tiến bộ cá nhân.",
+      "Chỉ đọc câu chuyện thành công mà không phân tích bài học cụ thể.",
+      "Copy chiến lược người khác mà không hiểu bối cảnh của họ.",
+      "Nản chí vì kết quả chưa đến ngay — quên rằng mọi hành trình đều cần thời gian.",
+      "Đổ lỗi cho hoàn cảnh thay vì tìm cách hành động trong điều kiện hiện có."
+    ],
+    reflectionQuestions:[
+      "Câu chuyện tài chính cá nhân của tôi bắt đầu từ đâu và đang hướng về đâu?",
+      "Tôi có đang học hỏi từ người có kết quả thực tế không?",
+      "Bài học nào từ người khác tôi có thể áp dụng ngay vào hoàn cảnh của mình?"
+    ],
+    flashcards:[
+      {q:"Tại sao câu chuyện thực tế quan trọng?",a:"Vì nó chứng minh lý thuyết hoạt động và cho ta bản đồ hành động cụ thể."},
+      {q:"Sai lầm phổ biến khi học từ người khác?",a:"Copy y nguyên chiến lược mà không hiểu bối cảnh và điều kiện khác nhau."},
+      {q:"Bước đầu tiên để viết câu chuyện thành công?",a:"Bắt đầu — dù nhỏ. Mọi câu chuyện lớn đều bắt đầu từ hành động đầu tiên."}
+    ],
+    quiz:[
+      {q:"Giá trị lớn nhất của câu chuyện thành công?",o:["Truyền cảm hứng","Cung cấp bản đồ hành động thực tế","Giải trí","Chứng minh ai giỏi hơn"],a:1},
+      {q:"Cách tốt nhất để học từ người khác?",o:["Copy nguyên chiến lược","Phân tích bài học và áp dụng vào hoàn cảnh riêng","Theo dõi MXH","Nhờ họ làm hộ"],a:1}
+    ],
+    tags:["câu chuyện","thực hành","cộng đồng","bài học","hành động"]
+  },
+  {
+    id:8,
+    title:"Trước Khi Bạn Nghỉ Việc",
+    shortSummary:"10 bài học thực chiến trước khi rời ghế nhân viên để trở thành doanh nhân. Chuẩn bị tư duy, kỹ năng, và kế hoạch.",
+    coreMessage:"Khởi nghiệp không phải hành động liều lĩnh — đó là sự chuẩn bị có hệ thống. Tam giác B-I (sứ mệnh, đội ngũ, lãnh đạo) là nền tảng, và thất bại chính là phần quan trọng nhất của quá trình học.",
+    actionSteps:[
+      "Trước khi nghỉ việc, hãy xây dựng 6-12 tháng dự phòng tài chính cá nhân.",
+      "Thực hành xây dựng một dự án kinh doanh nhỏ song song với công việc chính.",
+      "Phát triển 3 kỹ năng cốt lõi: bán hàng, quản lý tài chính, lãnh đạo nhóm.",
+      "Viết rõ sứ mệnh kinh doanh — tại sao bạn muốn làm điều này, không chỉ là 'muốn giàu'.",
+      "Tìm một mentor đã từng xây dựng doanh nghiệp thành công."
+    ],
+    commonMistakes:[
+      "Nghỉ việc khi chưa có kế hoạch tài chính rõ ràng.",
+      "Khởi nghiệp vì ghét sếp, không phải vì có sứ mệnh.",
+      "Làm mọi thứ một mình — không xây đội ngũ.",
+      "Sợ thất bại đến mức không dám bắt đầu.",
+      "Chỉ tập trung vào sản phẩm mà quên bán hàng và dòng tiền."
+    ],
+    reflectionQuestions:[
+      "Tôi muốn khởi nghiệp vì lý do gì — thoát khỏi công việc hay tạo giá trị?",
+      "Tôi đã có đủ quỹ dự phòng và kỹ năng cần thiết chưa?",
+      "Sứ mệnh kinh doanh của tôi là gì?"
+    ],
+    flashcards:[
+      {q:"Tam giác B-I gồm những gì?",a:"Sứ mệnh, Đội ngũ, Lãnh đạo — 3 yếu tố nền tảng của doanh nghiệp bền vững."},
+      {q:"Kỹ năng quan trọng nhất của doanh nhân?",a:"Bán hàng — vì không có doanh thu thì mọi thứ khác đều vô nghĩa."},
+      {q:"Tại sao thất bại quan trọng?",a:"Vì mỗi lần thất bại dạy bài học mà lý thuyết không thể dạy được."},
+      {q:"Khi nào nên nghỉ việc?",a:"Khi đã có kế hoạch, dự phòng tài chính, kỹ năng nền, và sứ mệnh rõ ràng."}
+    ],
+    quiz:[
+      {q:"Điều quan trọng nhất trước khi nghỉ việc?",o:["Tìm ý tưởng hay","Chuẩn bị tài chính và kế hoạch","Đăng ký kinh doanh","Học MBA"],a:1},
+      {q:"Yếu tố nào KHÔNG thuộc Tam giác B-I?",o:["Sứ mệnh","Lương cao","Đội ngũ","Lãnh đạo"],a:1}
+    ],
+    tags:["khởi nghiệp","doanh nhân","tam giác B-I","sứ mệnh","kế hoạch"]
+  },
+  {
+    id:9,
+    title:"Tại Sao Chúng Tôi Muốn Bạn Giàu",
+    shortSummary:"Tầng lớp trung lưu đang co hẹp. Sự giàu có không phải ích kỷ — đó là trách nhiệm và giải pháp.",
+    coreMessage:"Thế giới cần nhiều người giàu có kiến thức hơn, không phải nhiều người nghèo hơn. Giàu có cho phép bạn đóng góp, tạo việc làm, và giải quyết vấn đề. Sự thịnh vượng cá nhân là nền tảng cho thịnh vượng cộng đồng.",
+    actionSteps:[
+      "Thay đổi niềm tin: giàu không xấu — giàu mà thiếu đạo đức mới xấu. Viết ra niềm tin cũ về tiền và thay bằng niềm tin mới.",
+      "Xác định cách sự giàu có của bạn sẽ giúp ích cho cộng đồng.",
+      "Xây dựng ít nhất 2 nguồn thu nhập song song.",
+      "Ngừng phụ thuộc vào chính phủ hoặc công ty cho sự an toàn tài chính — tự chịu trách nhiệm."
+    ],
+    commonMistakes:[
+      "Tin rằng 'tiền là gốc rễ của mọi tội lỗi' — thực ra thiếu hiểu biết về tiền mới gây hại.",
+      "Đổ lỗi cho hệ thống thay vì nâng cấp bản thân.",
+      "Chờ đợi nhà nước lo cho tương lai tài chính của mình.",
+      "Ngại nói về tiền hoặc mục tiêu giàu có vì sợ bị đánh giá.",
+      "Nghĩ rằng người giàu đều may mắn hoặc không trung thực."
+    ],
+    reflectionQuestions:[
+      "Tôi có niềm tin tiêu cực nào về tiền đang cản trở mình?",
+      "Nếu tôi giàu hơn, tôi sẽ đóng góp gì cho cộng đồng?",
+      "Tôi đang tự chịu trách nhiệm tài chính hay đang phụ thuộc vào ai đó?"
+    ],
+    flashcards:[
+      {q:"Tại sao nên muốn giàu?",a:"Để có nguồn lực đóng góp, tạo việc làm, và giải quyết vấn đề cho cộng đồng."},
+      {q:"Niềm tin sai lầm phổ biến nhất về tiền?",a:"'Tiền là gốc rễ mọi tội lỗi' — thực ra thiếu kiến thức về tiền mới gây hại."},
+      {q:"Tầng lớp trung lưu đang bị gì?",a:"Co hẹp — do lạm phát, thuế, và thiếu kiến thức tài chính khiến họ tụt xuống."}
+    ],
+    quiz:[
+      {q:"Kiyosaki cho rằng giàu có là?",o:["Ích kỷ","Trách nhiệm và cơ hội đóng góp","May mắn","Không quan trọng"],a:1},
+      {q:"Niềm tin nào cản trở nhiều người nhất?",o:["Tiền là xấu","Đầu tư là rủi ro","Phải có bằng cấp","Cần vốn lớn"],a:0}
+    ],
+    tags:["tư duy","niềm tin","trách nhiệm","trung lưu","cộng đồng"]
+  },
+  {
+    id:10,
+    title:"Nâng Cao Chỉ Số IQ Tài Chính",
+    shortSummary:"5 chỉ số IQ tài chính giúp đo lường và nâng cấp trí tuệ tài chính thực sự.",
+    coreMessage:"IQ tài chính không phải là biết nhiều lý thuyết — mà là khả năng kiếm nhiều tiền hơn, bảo vệ tiền, lập ngân sách, tận dụng đòn bẩy, và nâng cao độ chính xác của thông tin tài chính.",
+    actionSteps:[
+      "Đánh giá 5 chỉ số IQ tài chính của bạn hiện tại (1-10 điểm mỗi mục): Kiếm tiền, Bảo vệ tiền, Lập ngân sách, Đòn bẩy, Thông tin.",
+      "Chọn 1 chỉ số yếu nhất và lập kế hoạch cải thiện trong 90 ngày.",
+      "Mỗi tháng đọc ít nhất 1 cuốn sách hoặc khóa học về chỉ số bạn muốn nâng cấp.",
+      "Tập lập ngân sách chi tiết theo phương pháp dòng tiền: thu nhập → đầu tư → chi phí."
+    ],
+    commonMistakes:[
+      "Chỉ giỏi kiếm tiền nhưng không biết giữ tiền.",
+      "Không lập ngân sách — để tiền 'tự chảy' đi đâu không rõ.",
+      "Không hiểu cách sử dụng đòn bẩy một cách an toàn.",
+      "Dựa vào thông tin tài chính từ nguồn không đáng tin cậy.",
+      "Nghĩ rằng IQ tài chính là bẩm sinh, không rèn luyện được."
+    ],
+    reflectionQuestions:[
+      "Trong 5 chỉ số IQ tài chính, chỉ số nào của tôi mạnh nhất và yếu nhất?",
+      "Tôi có đang lập ngân sách hàng tháng không?",
+      "Nguồn thông tin tài chính tôi đang theo dõi có đáng tin cậy không?"
+    ],
+    flashcards:[
+      {q:"5 chỉ số IQ tài chính?",a:"1. Kiếm nhiều tiền hơn 2. Bảo vệ tiền 3. Lập ngân sách 4. Tận dụng đòn bẩy 5. Nâng cao độ chính xác thông tin."},
+      {q:"IQ tài chính là gì?",a:"Khả năng thực tế trong việc xử lý các vấn đề tài chính — không phải kiến thức lý thuyết suông."},
+      {q:"Tại sao bảo vệ tiền quan trọng?",a:"Vì thuế, lạm phát, và kẻ lừa đảo có thể lấy đi những gì bạn kiếm được."}
+    ],
+    quiz:[
+      {q:"Chỉ số IQ tài chính nào liên quan đến thuế?",o:["Kiếm tiền","Bảo vệ tiền","Lập ngân sách","Đòn bẩy"],a:1},
+      {q:"IQ tài chính có thể rèn luyện không?",o:["Có","Không","Tùy người","Chỉ trẻ em"],a:0}
+    ],
+    tags:["IQ tài chính","ngân sách","bảo vệ tiền","đòn bẩy","thông tin"]
+  },
+  {
+    id:11,
+    title:"Kinh Doanh Thế Kỷ 21",
+    shortSummary:"Tại sao kinh doanh mạng lưới (network marketing) là mô hình kinh doanh phù hợp với thời đại mới.",
+    coreMessage:"Kinh doanh mạng lưới không phải về bán sản phẩm — mà về xây dựng mạng lưới con người. Nó dạy kỹ năng bán hàng, lãnh đạo, và tạo thu nhập thụ động mà trường học không dạy.",
+    actionSteps:[
+      "Đánh giá mô hình kinh doanh mạng lưới bằng 5 tiêu chí: sản phẩm tốt, đào tạo bài bản, hệ thống hỗ trợ, đội ngũ, thu nhập thụ động thật sự.",
+      "Nếu tham gia, hãy tập trung vào phát triển bản thân và kỹ năng, không chỉ tuyển dụng.",
+      "Học kỹ năng bán hàng và lắng nghe — đây là nền tảng của mọi mô hình kinh doanh.",
+      "Xây dựng thương hiệu cá nhân để tạo niềm tin với mạng lưới."
+    ],
+    commonMistakes:[
+      "Nhầm lẫn kinh doanh mạng lưới với mô hình đa cấp lừa đảo.",
+      "Chỉ tập trung tuyển dụng mà không phát triển kỹ năng và giá trị cá nhân.",
+      "Bỏ cuộc quá sớm khi chưa thấy kết quả.",
+      "Ép buộc người thân bạn bè tham gia gây mất quan hệ.",
+      "Chọn công ty chỉ vì hoa hồng cao mà không kiểm tra sản phẩm và hệ thống."
+    ],
+    reflectionQuestions:[
+      "Tôi có đang xây dựng mạng lưới (quan hệ, kỹ năng) hay chỉ đang bán hàng?",
+      "Kỹ năng giao tiếp và bán hàng của tôi ở mức nào?",
+      "Tôi có sẵn sàng đầu tư 2-5 năm để xây một nguồn thu nhập thụ động không?"
+    ],
+    flashcards:[
+      {q:"Kinh doanh mạng lưới thực chất là gì?",a:"Xây dựng mạng lưới con người — phát triển kỹ năng lãnh đạo, bán hàng, và tạo thu nhập thụ động."},
+      {q:"Kỹ năng nào quan trọng nhất trong mạng lưới?",a:"Lắng nghe và bán hàng — giúp người khác giải quyết vấn đề, không phải ép mua."},
+      {q:"Cách phân biệt mạng lưới tốt và lừa đảo?",a:"Sản phẩm tốt, đào tạo bài bản, thu nhập thụ động thật sự, không chỉ dựa vào tuyển dụng."}
+    ],
+    quiz:[
+      {q:"Kinh doanh mạng lưới chủ yếu dạy kỹ năng gì?",o:["Kế toán","Bán hàng và lãnh đạo","Lập trình","Quản trị tài chính"],a:1},
+      {q:"Tiêu chí nào KHÔNG phải để đánh giá mạng lưới?",o:["Sản phẩm tốt","Hoa hồng cao nhất thị trường","Hệ thống đào tạo","Thu nhập thụ động thật"],a:1}
+    ],
+    tags:["mạng lưới","network marketing","bán hàng","lãnh đạo","thụ động"]
+  },
+  {
+    id:12,
+    title:"Lợi Thế Bất Công",
+    shortSummary:"5 lợi thế không công bằng mà người giàu sử dụng: kiến thức, thuế, nợ, rủi ro, và bù đắp.",
+    coreMessage:"Cuộc chơi tài chính vốn không công bằng — nhưng bạn có thể học các quy tắc để chơi có lợi. 5 lợi thế không công bằng (kiến thức, thuế, nợ, rủi ro, bù đắp) là công cụ, không phải đặc quyền.",
+    actionSteps:[
+      "Học cách hệ thống thuế hoạt động — kiếm tiền, giữ tiền, bảo vệ tiền hợp pháp.",
+      "Hiểu sự khác biệt giữa nợ tốt (mua tài sản sinh lời) và nợ xấu (tiêu dùng).",
+      "Nâng cao kiến thức để biến rủi ro thành cơ hội có tính toán.",
+      "Tìm cách tạo giá trị đủ lớn để được bù đắp xứng đáng — đừng chỉ đổi thời gian lấy tiền.",
+      "Đầu tư vào giáo dục tài chính như một 'lợi thế cạnh tranh' lâu dài."
+    ],
+    commonMistakes:[
+      "Nghĩ rằng hệ thống thuế là bất công — thực ra nó có quy tắc mà ai cũng có thể học.",
+      "Tránh nợ hoàn toàn thay vì học cách sử dụng nợ thông minh.",
+      "Né tránh rủi ro thay vì quản lý nó bằng kiến thức.",
+      "Tin rằng chỉ người giàu mới có lợi thế — thực ra lợi thế lớn nhất là kiến thức.",
+      "Không đầu tư vào bản thân vì nghĩ 'đã biết đủ'."
+    ],
+    reflectionQuestions:[
+      "Tôi đang sử dụng bao nhiêu trong 5 lợi thế?",
+      "Tôi có hiểu hệ thống thuế đủ để tối ưu hóa không?",
+      "Tôi đang dùng nợ tốt hay nợ xấu nhiều hơn?"
+    ],
+    flashcards:[
+      {q:"5 lợi thế bất công là gì?",a:"Kiến thức, Thuế, Nợ (nợ tốt), Rủi ro (được quản lý), Bù đắp (compensation)."},
+      {q:"Nợ tốt là gì?",a:"Khoản nợ dùng để mua tài sản sinh dòng tiền dương — người khác trả nợ cho bạn."},
+      {q:"Lợi thế lớn nhất ai cũng có thể có?",a:"Kiến thức tài chính — nó không phụ thuộc vào xuất phát điểm."}
+    ],
+    quiz:[
+      {q:"Nợ tốt là nợ dùng để?",o:["Mua nhà ở","Mua tài sản sinh lời","Trả nợ cũ","Du lịch"],a:1},
+      {q:"Lợi thế bất công lớn nhất?",o:["Có nhiều tiền","Quen biết nhiều","Kiến thức tài chính","Sinh ra trong gia đình giàu"],a:2}
+    ],
+    tags:["lợi thế","thuế","nợ tốt","rủi ro","kiến thức"]
+  },
+  {
+    id:13,
+    title:"Cơ Hội Thứ Hai",
+    shortSummary:"Quá khứ đã qua, tương lai chưa đến. Cơ hội thứ hai bắt đầu từ quyết định thay đổi tư duy ngay hôm nay.",
+    coreMessage:"Bạn không cần phải là nạn nhân của quá khứ tài chính. Cơ hội thứ hai không phải là 'may mắn' — nó là quyết định có ý thức để học lại, suy nghĩ lại, và hành động lại. Ba loại tiền (tiền của Chúa, tiền của chính phủ, tiền của con người) giúp hiểu bức tranh lớn.",
+    actionSteps:[
+      "Viết ra 3 sai lầm tài chính lớn nhất trong quá khứ và bài học rút ra từ mỗi sai lầm.",
+      "Thiết lập 'ngày số 0': hôm nay là ngày bạn bắt đầu lại với tư duy mới.",
+      "Lập kế hoạch tài chính 1 năm cụ thể: mục tiêu, hành động hàng tháng, đo lường.",
+      "Đầu tư vào giáo dục tài chính: chọn 1 khóa học hoặc mentorship trong 90 ngày tới.",
+      "Chia sẻ hành trình với 1 người bạn tin tưởng để tạo cam kết và hỗ trợ lẫn nhau."
+    ],
+    commonMistakes:[
+      "Mắc kẹt trong hối hận về quá khứ thay vì hành động ở hiện tại.",
+      "Chờ 'thời điểm hoàn hảo' để bắt đầu — thời điểm tốt nhất là ngay bây giờ.",
+      "Lặp lại sai lầm cũ vì không phân tích nguyên nhân gốc rễ.",
+      "Nghĩ rằng đã quá muộn để thay đổi — thực tế luôn có cơ hội thứ hai.",
+      "Hành động một mình mà không tìm kiếm hỗ trợ từ cộng đồng hoặc mentor."
+    ],
+    reflectionQuestions:[
+      "Sai lầm tài chính lớn nhất của tôi là gì và tôi đã học được điều gì?",
+      "Nếu được bắt đầu lại từ hôm nay, tôi sẽ làm khác điều gì?",
+      "Tôi có đang hành động theo kế hoạch hay đang 'trôi' theo thói quen?",
+      "Ai sẽ đồng hành cùng tôi trong hành trình tài chính này?"
+    ],
+    flashcards:[
+      {q:"Cơ hội thứ hai bắt đầu từ đâu?",a:"Từ quyết định thay đổi tư duy ngay hôm nay — không phải chờ hoàn cảnh thay đổi."},
+      {q:"3 loại tiền theo Kiyosaki?",a:"Tiền của Chúa (vàng, bạc), Tiền của chính phủ (tiền pháp định), Tiền của con người (tiền số, kiến thức)."},
+      {q:"Sai lầm lớn nhất sau thất bại?",a:"Không rút ra bài học và lặp lại cùng một sai lầm."},
+      {q:"Thời điểm tốt nhất để bắt đầu?",a:"Ngay bây giờ — mỗi ngày trì hoãn là một ngày mất cơ hội."}
+    ],
+    quiz:[
+      {q:"Cơ hội thứ hai phụ thuộc vào?",o:["May mắn","Quyết định thay đổi tư duy","Tuổi trẻ","Tiền vốn"],a:1},
+      {q:"Bước đầu tiên của cơ hội thứ hai?",o:["Vay vốn kinh doanh","Nghỉ việc","Phân tích sai lầm cũ và lập kế hoạch mới","Mua bất động sản"],a:2}
+    ],
+    tags:["cơ hội","thay đổi","tư duy","hành động","bắt đầu lại"]
+  }
+];
+
+/* ============================================
+   6. STATE & LOCALSTORAGE MANAGEMENT
+   ============================================ */
+const LS_KEYS = {completed:'nc_done',notes:'nc_notes',quizScores:'nc_quiz'};
+
+function lsGet(key,def){try{const v=localStorage.getItem(key);return v?JSON.parse(v):def}catch(e){return def}}
+function lsSet(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+
+let S = {
+  completed: lsGet(LS_KEYS.completed,[]),
+  notes: lsGet(LS_KEYS.notes,{}),
+  quizScores: lsGet(LS_KEYS.quizScores,{}),
+  filter:'all',
+  currentBook:null,
+  detailTab:'overview',
+  fcIdx:0,
+  fcFlipped:false,
+  qzIdx:0, qzScore:0, qzAnswered:false, qzActive:false
+};
+
+function saveCompleted(){lsSet(LS_KEYS.completed,S.completed)}
+function saveNotes(){lsSet(LS_KEYS.notes,S.notes)}
+function saveQuizScores(){lsSet(LS_KEYS.quizScores,S.quizScores)}
+
+/* ============================================
+   7. NAVIGATION
+   ============================================ */
+function nav(view,bookId){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  
+  if(view==='home'){
+    document.getElementById('v-home').classList.add('active');
+    document.getElementById('nb-home').classList.add('active');
+    renderHome();
+  } else if(view==='list'){
+    document.getElementById('v-list').classList.add('active');
+    document.getElementById('nb-list').classList.add('active');
+    renderList();
+  } else if(view==='detail'){
+    document.getElementById('v-detail').classList.add('active');
+    document.getElementById('nb-list').classList.add('active');
+    S.currentBook=bookId;
+    S.detailTab='overview';
+    S.fcIdx=0;S.fcFlipped=false;S.qzIdx=0;S.qzScore=0;S.qzAnswered=false;S.qzActive=false;
+    renderDetail();
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============================================
+   8. HOME VIEW
+   ============================================ */
+function renderHome(){
+  const done=S.completed.length, total=BOOKS.length, pct=Math.round(done/total*100);
+  document.getElementById('home-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-val">${total}</div><div class="stat-lbl">Tổng số tập</div></div>
+    <div class="stat-card"><div class="stat-val">${done}</div><div class="stat-lbl">Đã hoàn thành</div></div>
+    <div class="stat-card"><div class="stat-val">${pct}%</div><div class="stat-lbl">Tiến độ</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="stat-card"><div class="stat-val">${Object.keys(S.quizScores).length}</div><div class="stat-lbl">Quiz đã làm</div></div>
+  `;
+  // Show next unfinished or all
+  const next=BOOKS.filter(b=>!S.completed.includes(b.id)).slice(0,6);
+  const show=next.length?next:BOOKS.slice(0,6);
+  document.getElementById('home-grid').innerHTML=show.map(b=>cardHTML(b)).join('');
+}
+
+/* ============================================
+   9. LIST VIEW
+   ============================================ */
+function renderList(){
+  const q=(document.getElementById('search-input')?.value||'').toLowerCase();
+  let books=BOOKS;
+  if(S.filter==='done') books=books.filter(b=>S.completed.includes(b.id));
+  else if(S.filter==='todo') books=books.filter(b=>!S.completed.includes(b.id));
+  if(q) books=books.filter(b=>b.title.toLowerCase().includes(q)||b.shortSummary.toLowerCase().includes(q)||b.tags.some(t=>t.includes(q)));
+  document.getElementById('list-grid').innerHTML=books.length?books.map(b=>cardHTML(b)).join(''):'<p style="color:var(--text-muted);padding:2rem 0">Không tìm thấy kết quả.</p>';
+}
+
+function setFilter(f,el){
+  S.filter=f;
+  document.querySelectorAll('#filter-tabs button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderList();
+}
+
+function cardHTML(b){
+  const done=S.completed.includes(b.id);
+  return `<div class="card" onclick="nav('detail',${b.id})">
+    ${done?'<div class="card-done">✓ Hoàn thành</div>':''}
+    <div class="card-num">Tập ${b.id} / 13</div>
+    <h3>${b.title}</h3>
+    <p>${b.shortSummary}</p>
+    <div class="card-footer"><span class="card-tag">${b.tags.slice(0,3).join(' · ')}</span><span style="color:var(--teal);font-size:.8rem;font-weight:600">Xem →</span></div>
+  </div>`;
+}
+
+/* ============================================
+   10. DETAIL VIEW
+   ============================================ */
+const TABS=[
+  {id:'overview',label:'Tổng quan',icon:'📖'},
+  {id:'actions',label:'Hành động',icon:'🎯'},
+  {id:'mistakes',label:'Sai lầm',icon:'⚠️'},
+  {id:'reflect',label:'Phản tư',icon:'🪞'},
+  {id:'flashcards',label:'Flashcards',icon:'🃏'},
+  {id:'quiz',label:'Quiz',icon:'✅'},
+  {id:'notes',label:'Ghi chú',icon:'📝'}
+];
+
+function renderDetail(){
+  const b=BOOKS.find(x=>x.id===S.currentBook);if(!b)return;
+  const done=S.completed.includes(b.id);
+  document.getElementById('detail-header').innerHTML=`
+    <div class="card-num">Tập ${b.id} / 13 ${done?'· ✓ Đã hoàn thành':''}</div>
+    <h1>${b.title}</h1>
+    <p style="color:var(--text-secondary);font-size:.95rem;margin-top:.5rem">${b.shortSummary}</p>
+  `;
+  document.getElementById('detail-tabs').innerHTML=TABS.map(t=>`<button class="${S.detailTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.icon} ${t.label}</button>`).join('');
+  renderTabContent();
+  renderPrevNext(b);
+}
+
+function switchTab(t){S.detailTab=t;
+  document.querySelectorAll('.detail-nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.detail-nav button[onclick="switchTab('${t}')"]`)?.classList.add('active');
+  if(t==='flashcards'){S.fcIdx=0;S.fcFlipped=false}
+  if(t==='quiz'){S.qzIdx=0;S.qzScore=0;S.qzAnswered=false;S.qzActive=false}
+  renderTabContent();
+}
+
+function renderTabContent(){
+  const b=BOOKS.find(x=>x.id===S.currentBook);if(!b)return;
+  const c=document.getElementById('detail-content');
+  switch(S.detailTab){
+    case 'overview': c.innerHTML=`
+      <div class="block"><h2><span class="icon">💡</span> Thông điệp cốt lõi</h2><p>${b.coreMessage}</p></div>
+      <div class="block"><h2><span class="icon">🏷️</span> Từ khóa</h2><p>${b.tags.map(t=>`<span style="display:inline-block;padding:4px 12px;border-radius:20px;border:1px solid var(--border);margin:4px;font-size:.8rem;color:var(--teal)">${t}</span>`).join('')}</p></div>
+      ${!S.completed.includes(b.id)?`<div style="margin-top:1.5rem"><button class="btn btn-gold" onclick="markDone(${b.id})">✓ Đánh dấu hoàn thành</button></div>`:`<div style="margin-top:1.5rem;color:var(--teal);font-weight:600">✓ Bạn đã hoàn thành tập này</div>`}
+    `;break;
+    case 'actions': c.innerHTML=`<div class="block"><h2><span class="icon">🎯</span> Chuyển hóa hành động</h2><ol>${b.actionSteps.map(a=>`<li>${a}</li>`).join('')}</ol></div>`;break;
+    case 'mistakes': c.innerHTML=`<div class="block"><h2><span class="icon">⚠️</span> Sai lầm thường gặp</h2><ol>${b.commonMistakes.map(m=>`<li>${m}</li>`).join('')}</ol></div>`;break;
+    case 'reflect': c.innerHTML=`<div class="block"><h2><span class="icon">🪞</span> Câu hỏi phản tư</h2><ul>${b.reflectionQuestions.map(q=>`<li style="margin-bottom:1rem;color:var(--gold-light);font-weight:500">${q}</li>`).join('')}</ul></div>`;break;
+    case 'flashcards': renderFC(b);break;
+    case 'quiz': renderQuiz(b);break;
+    case 'notes': renderNotes(b);break;
+  }
+}
+
+/* ============================================
+   11. FLASHCARD LOGIC
+   ============================================ */
+function renderFC(b){
+  const fc=b.flashcards;if(!fc.length)return;
+  const f=fc[S.fcIdx];
+  document.getElementById('detail-content').innerHTML=`
+    <div class="block" style="text-align:center">
+      <h2><span class="icon">🃏</span> Flashcards</h2>
+      <div class="fc-wrap" onclick="flipFC()">
+        <div class="fc-card ${S.fcFlipped?'flipped':''}">
+          <div class="fc-face fc-front"><div style="font-size:.75rem;color:var(--teal);margin-bottom:8px">CÂU HỎI</div>${f.q}</div>
+          <div class="fc-face fc-back"><div style="font-size:.75rem;margin-bottom:8px;opacity:.8">CÂU TRẢ LỜI</div>${f.a}</div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button onclick="prevFC()" ${S.fcIdx===0?'disabled':''}>← Trước</button>
+        <span class="fc-idx">${S.fcIdx+1} / ${fc.length}</span>
+        <button onclick="nextFC()" ${S.fcIdx===fc.length-1?'disabled':''}>Sau →</button>
+      </div>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:1rem">Nhấn vào thẻ để lật</p>
+    </div>`;
+}
+function flipFC(){S.fcFlipped=!S.fcFlipped;renderTabContent()}
+function nextFC(){const b=BOOKS.find(x=>x.id===S.currentBook);if(S.fcIdx<b.flashcards.length-1){S.fcIdx++;S.fcFlipped=false;renderTabContent()}}
+function prevFC(){if(S.fcIdx>0){S.fcIdx--;S.fcFlipped=false;renderTabContent()}}
+
+/* ============================================
+   12. QUIZ LOGIC
+   ============================================ */
+function renderQuiz(b){
+  const qs=b.quiz;if(!qs.length)return;
+  const c=document.getElementById('detail-content');
+  if(!S.qzActive){
+    const prev=S.quizScores[b.id];
+    c.innerHTML=`<div class="block quiz-box" style="text-align:center">
+      <h2><span class="icon">✅</span> Kiểm tra kiến thức</h2>
+      <p style="margin-bottom:1.5rem">${qs.length} câu hỏi trắc nghiệm về Tập ${b.id}</p>
+      ${prev!==undefined?`<p style="color:var(--gold);margin-bottom:1rem">Điểm cao nhất: ${prev}/${qs.length}</p>`:''}
+      <button class="btn btn-teal" onclick="startQz()">Bắt đầu Quiz</button>
+    </div>`;return;
+  }
+  if(S.qzIdx>=qs.length){
+    // Result
+    if(S.quizScores[b.id]===undefined||S.qzScore>S.quizScores[b.id]){S.quizScores[b.id]=S.qzScore;saveQuizScores()}
+    let msg=S.qzScore===qs.length?'Xuất sắc! Bạn nắm vững bài học.':S.qzScore>=qs.length*0.7?'Tốt lắm! Ôn thêm vài điểm nhỏ.':'Hãy ôn lại bài học và thử lại nhé.';
+    c.innerHTML=`<div class="block quiz-box" style="text-align:center">
+      <h2 style="font-size:1.5rem">${S.qzScore} / ${qs.length}</h2>
+      <p style="margin:1rem 0;color:var(--text-secondary)">${msg}</p>
+      <button class="btn btn-teal" onclick="startQz()">Làm lại</button>
+      <button class="btn btn-outline" style="margin-left:8px" onclick="switchTab('overview')">Về tổng quan</button>
+    </div>`;return;
+  }
+  const q=qs[S.qzIdx];
+  c.innerHTML=`<div class="block quiz-box">
+    <div class="quiz-prog">Câu ${S.qzIdx+1} / ${qs.length}</div>
+    <h3>${q.q}</h3>
+    <div id="qz-opts">${q.o.map((o,i)=>`<button class="quiz-opt" onclick="answerQz(${i})">${o}</button>`).join('')}</div>
+    <div id="qz-fb" style="display:none" class="quiz-fb"></div>
+    <div id="qz-next" style="display:none;margin-top:1rem"><button class="btn btn-teal" onclick="nextQz()">Tiếp theo →</button></div>
+  </div>`;
+}
+function startQz(){S.qzActive=true;S.qzIdx=0;S.qzScore=0;S.qzAnswered=false;renderTabContent()}
+function answerQz(i){
+  if(S.qzAnswered)return;S.qzAnswered=true;
+  const b=BOOKS.find(x=>x.id===S.currentBook),q=b.quiz[S.qzIdx];
+  const btns=document.querySelectorAll('#qz-opts .quiz-opt');
+  btns.forEach(btn=>btn.disabled=true);
+  if(i===q.a){btns[i].classList.add('correct');S.qzScore++;showQzFb('Chính xác!',true)}
+  else{btns[i].classList.add('wrong');btns[q.a].classList.add('correct');showQzFb('Sai. Đáp án đúng: '+q.o[q.a],false)}
+  document.getElementById('qz-next').style.display='block';
+}
+function showQzFb(msg,ok){const el=document.getElementById('qz-fb');el.textContent=msg;el.style.color=ok?'var(--teal)':'#f87171';el.style.display='block'}
+function nextQz(){S.qzIdx++;S.qzAnswered=false;renderTabContent()}
+
+/* ============================================
+   13. NOTES LOGIC
+   ============================================ */
+function renderNotes(b){
+  document.getElementById('detail-content').innerHTML=`<div class="block">
+    <h2><span class="icon">📝</span> Ghi chú cá nhân</h2>
+    <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem">Viết suy nghĩ, kế hoạch hành động, hoặc bài học rút ra của bạn.</p>
+    <textarea class="note-area" id="note-area" placeholder="Viết ghi chú tại đây...">${S.notes[b.id]||''}</textarea>
+    <div style="margin-top:1rem;display:flex;gap:8px">
+      <button class="btn btn-teal" onclick="saveNote(${b.id})">Lưu ghi chú</button>
+      ${!S.completed.includes(b.id)?`<button class="btn btn-gold" onclick="markDone(${b.id})">✓ Hoàn thành</button>`:''}
+    </div>
+  </div>`;
+}
+function saveNote(id){
+  S.notes[id]=document.getElementById('note-area').value;
+  saveNotes();
+  showToast('Đã lưu ghi chú!');
+}
+
+/* ============================================
+   14. PROGRESS & COMPLETION
+   ============================================ */
+function markDone(id){
+  if(!S.completed.includes(id)){S.completed.push(id);saveCompleted()}
+  renderDetail();
+  showToast('Đã đánh dấu hoàn thành!');
+}
+
+/* ============================================
+   15. PREV/NEXT NAVIGATION
+   ============================================ */
+function renderPrevNext(b){
+  const prev=BOOKS.find(x=>x.id===b.id-1);
+  const next=BOOKS.find(x=>x.id===b.id+1);
+  document.getElementById('detail-pn').innerHTML=`
+    <button ${prev?`onclick="nav('detail',${prev.id})"`:'disabled'}>${prev?`← Tập ${prev.id}: ${prev.title}`:'Đầu danh sách'}</button>
+    <button ${next?`onclick="nav('detail',${next.id})"`:'disabled'}>${next?`Tập ${next.id}: ${next.title} →`:'Cuối danh sách'}</button>
+  `;
+}
+
+/* ============================================
+   16. TOAST NOTIFICATION
+   ============================================ */
+function showToast(msg){
+  let t=document.createElement('div');
+  t.textContent=msg;
+  Object.assign(t.style,{position:'fixed',bottom:'24px',left:'50%',transform:'translateX(-50%)',background:'var(--teal)',color:'var(--navy-900)',padding:'10px 24px',borderRadius:'10px',fontWeight:'600',fontSize:'.9rem',zIndex:'9999',boxShadow:'var(--shadow-lg)',opacity:'0',transition:'opacity .3s'});
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>t.style.opacity='1');
+  setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300)},2000);
+}
+
+/* ============================================
+   17. INIT
+   ============================================ */
+renderHome();
+</script>
+</body>
+</html>
